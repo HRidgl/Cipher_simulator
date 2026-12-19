@@ -1,7 +1,7 @@
 import random
 
 
-plaintext = "hello this is my plaintext"
+default_plaintext = "hello this is my plaintext"
 
 
 def caesar_cipher_key():
@@ -13,7 +13,7 @@ def caesar_cipher_key():
     return key
 
 
-def caesar_cipher(plaintext):
+def caesar_cipher_encryption(plaintext):
     key = caesar_cipher_key()
     ciphertext = ""
     for letter in plaintext:
@@ -27,15 +27,27 @@ def caesar_cipher(plaintext):
     return ciphertext
 
 
-def main(plaintext):
+def encrypt(plaintext = default_plaintext):
     cipher = input("Please enter the cipher you want to use? ").upper()
     match cipher:
         case "CAESAR":
-            ciphertext = caesar_cipher(plaintext)
+            ciphertext = caesar_cipher_encryption(plaintext)
         case _:
             print(cipher, " is not a listed cipher")
             main(plaintext)
     print(ciphertext)
 
 
-main(plaintext)
+def main():
+    action = input("Do you want to encrypt or decrypt (enc/dec)? ").lower()
+    if action == "enc":
+        decision = input("Do you have a chosen plaintext message? ").lower()
+        if decision == "no":
+            encrypt()
+        else:
+            plaintext = input("Enter your plaintext message: ")
+            encrypt(plaintext)
+        
+
+
+main()
