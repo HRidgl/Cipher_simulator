@@ -1,6 +1,8 @@
 import random
 
+
 plaintext = "hello this is my plaintext"
+
 
 def caesar_cipher_key():
     choice = input("Do you already have a chosen key or want a random key (chosen/random)? ").lower()
@@ -25,4 +27,15 @@ def caesar_cipher(plaintext):
     return ciphertext
 
 
-print(caesar_cipher(plaintext))
+def main(plaintext):
+    cipher = input("Please enter the cipher you want to use? ").upper()
+    match cipher:
+        case "CAESAR":
+            ciphertext = caesar_cipher(plaintext)
+        case _:
+            print(cipher, " is not a listed cipher")
+            main(plaintext)
+    print(ciphertext)
+
+
+main(plaintext)
