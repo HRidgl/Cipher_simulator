@@ -61,6 +61,11 @@ def main():
         else:
             plaintext = input("Enter your plaintext message: ")
             encrypt(plaintext)
+    elif action == "dec":
+        ciphertext = input("Enter your plaintext message: ")
+        key = int(input("Enter the key: "))
+        caesar_cipher_decryption(ciphertext, key)
+
         
 
 main()
