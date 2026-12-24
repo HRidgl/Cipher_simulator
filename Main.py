@@ -14,6 +14,17 @@ def caesar_cipher_key():
     return key
 
 
+def vigenere_cipher_key(plaintext):
+    choice = input("Do you already have a chosen key or want a random key (chosen/random)? ").lower()
+    if choice == "chosen":
+        key = int(input("Enter your keyword key: "))
+    else:
+        key = ""
+        for i in range(len(plaintext)):
+            key += random.randint(97, 112)
+    return key
+
+
 def caesar_cipher_encryption(plaintext):
     key = caesar_cipher_key()
     ciphertext = ""
