@@ -28,6 +28,24 @@ def caesar_cipher_encryption(plaintext):
     return ciphertext
 
 
+def vigenere_cipher_encryption(plaintext, key):
+    #key = caesar_cipher_key()
+    ciphertext = ""
+    keywordIndex = 0
+    print(key)
+    for i in range(len(plaintext)):
+        if plaintext[i] == " ":
+            ciphertext += " "
+        else:
+            letter = key[keywordIndex]
+            initial_value = ord(plaintext[i]) - 97
+            shifted_value = (initial_value + ord(letter) - 97) % 26
+            ciphertext_letter = chr(shifted_value + 97)
+            ciphertext += ciphertext_letter
+            keywordIndex = (keywordIndex + 1) % len(key)
+    return ciphertext
+
+
 def caesar_cipher_decryption(ciphertext, key):
     plaintext = ""
     for letter in ciphertext:
@@ -46,6 +64,8 @@ def encrypt(plaintext = default_plaintext):
     match cipher:
         case "CAESAR":
             ciphertext = caesar_cipher_encryption(plaintext)
+        case "VIGENERE":
+            ciphertext = vigenere_cipher_encryption(plaintext, "a")
         case _:
             print(cipher, " is not a listed cipher")
             encrypt(plaintext)
